@@ -12,9 +12,9 @@ const AboutComps = () => {
     : keadaan === "buka"
     ? "Daftar disini!!"
     : keadaan === "belum"
-    ? `Pendaftaran dibuka ${formatTanggal(identitas?.pendaftaran_buka)}`
+    ? "Segera Dibuka"
     : keadaan === "tutup"
-    ? "Pendaftaran ditutup"
+    ? "Pendaftaran Ditutup"
     : "Info pendaftaran";
   const href = keadaan === "buka" || keadaan === "tak_diketahui" ? "/homeindo" : "#!";
   return (
@@ -56,6 +56,12 @@ const AboutComps = () => {
                   Buku Panduan
                 </a>
               </button>
+            )}
+            {/* Tanggal di luar tombol supaya tombol tetap satu baris dan sejajar. */}
+            {!memuat && keadaan === "belum" && identitas?.pendaftaran_buka && (
+              <p className="mb-0" style={{ fontWeight: 600, textAlign: "center" }}>
+                Pendaftaran dibuka {formatTanggal(identitas.pendaftaran_buka)}
+              </p>
             )}
             {/* <button type="button" class="slep btn-outline-primary m-3">
               <a href="/homeindo" rel="noreferrer noopener">
